@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_08.case_selection_model",
+  "model_description": "Gives each Lakeview examination case a yes or no score, a relative risk indicator for training only; it is never a finding about a taxpayer.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "9af9efd2716b49ef873e177250edf003",
+      "description": "Version in use (champion): week 4's case-selection model, trained on the course's training table course.returns.model_train with week 4's twelve features, including other_income_amt."
+    },
+    {
+      "version": "2",
+      "run_id": "04be6bb736de4dafa79a3a5a95721369",
+      "description": "Version2 is not set yet. Version 1 is still in use.\n\nWe reviewed 12 returns where the examination found that the tax was wrong. Version 1 selected all 12. The retrained version, the new version you registered, missed these 5: CS-2026-0141, CS-2026-0147, CS-2026-0152, CS-2026-0158 and CS-2026-0163.\n\nEach of the 5 has an empty deduction line on the filed return. None of the other 7 has one."
+    },
+    {
+      "version": "3",
+      "run_id": "532fe7a02c8144b4bffdcfd1f41c0ff6",
+      "description": "Rolled back to version 1; version 3 is no longer in use. Version 3 was trained without the other income field (other_income_amt). The case review team's message (case-review-message.md) shows that of 15 returns where the examination found the tax was wrong, version 1 selected 14 and version 3 selected 8. Version 3 missed CS-2026-0412, CS-2026-0419, CS-2026-0423, CS-2026-0431, CS-2026-0436 and CS-2026-0440, and each of those six reports other income (line 8) above $15,000."
+    }
+  ],
+  "read_at": "2026-12-11T14:46:39+00:00"
+}
